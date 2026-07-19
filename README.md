@@ -1,24 +1,24 @@
-# 🏭 Industrial Multi-Agent Dynamic Pricing System
+# Industrial Multi-Agent Dynamic Pricing System
 
 **Production-Ready RL-Based Pricing Optimizer for Indian MSMEs (Textile & Paper)**
 
 ---
 
-## 📋 Overview
+## Overview
 
-This system implements a **transparent, multi-agent reinforcement learning framework** for dynamic pricing in small-scale manufacturing. It reconciles cost recovery (Financial Agent), revenue optimization (Market Agent), and fairness (Critic Agent) into a consensus pricing recommendation.
+This system implements a **transparent, multi-agent reinforcement learning framework** for dynamic pricing in small-scale manufacturing. It reconciles cost recovery (Financial Agent), revenue optimization (Market Agent), and fairness (Auditor Agent).
 
 ### Key Features
 
-✅ **Three-Agent Debate Architecture**: Financial pragmatist vs. Market opportunist vs. Mediator  
-✅ **Industry-Specific Parameters**: Textile yarn counts, paper GSM grades, power tariffs, pulp volatility  
-✅ **Transparent Reasoning**: Full text-based agent debate transcript explaining every price decision  
-✅ **Advanced Visualizations**: Revenue curves, convergence profiles, metric comparisons  
-✅ **Production-Grade UI**: Dark-mode Streamlit dashboard with Vercel/Stripe aesthetics  
+- **Three-Agent Debate Architecture**: Financial pragmatist vs. Market opportunist vs. Mediator  
+- **Industry-Specific Parameters**: Textile yarn counts, paper GSM grades, power tariffs, pulp volatility  
+- **Transparent Reasoning**: Full text-based agent debate transcript explaining every price decision  
+- **Advanced Visualizations**: Revenue curves, convergence profiles, metric comparisons  
+- **Production-Grade UI**: Dark-mode Streamlit dashboard with Vercel/Stripe aesthetics  
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.11+
@@ -41,7 +41,7 @@ The system will open at `http://localhost:8501`
 
 ---
 
-## 📊 System Architecture
+## System Architecture
 
 ### Modules
 
@@ -68,7 +68,7 @@ pricing_system/
 
 ---
 
-## 🎯 Textile Industry Parameters
+## Textile Industry Parameters
 
 Configure these domain-specific inputs:
 
@@ -82,7 +82,7 @@ Configure these domain-specific inputs:
 
 ---
 
-## 📄 Paper Products Parameters
+## Paper Products Parameters
 
 Configure these domain-specific inputs:
 
@@ -96,7 +96,7 @@ Configure these domain-specific inputs:
 
 ---
 
-## 🧮 Mathematical Formulations
+## Mathematical Formulations
 
 ### Demand Model (Log-Linear)
 
@@ -136,7 +136,7 @@ Reward = (Price × Demand - Cost × Demand) × CRI
 
 ---
 
-## 📖 How It Works
+## How It Works
 
 ### Step 1: Configure Industry & Parameters
 Select sector (Textile/Paper) and input multi-factor parameters (costs, elasticity, seasonality).
@@ -160,7 +160,7 @@ Interactive math reference explains every formula, variable, and hyperparameter.
 
 ---
 
-## 🎨 UI/UX Design
+## UI/UX Design
 
 **Theme**: Dark-mode slate (#0B0F19) with emerald (#10B981) accents  
 **Inspiration**: Vercel, Stripe, Linear design aesthetics  
@@ -174,7 +174,7 @@ Interactive math reference explains every formula, variable, and hyperparameter.
 
 ---
 
-## 📈 Expected Performance Gains
+## Expected Performance Gains
 
 Based on academic literature:
 
@@ -187,7 +187,7 @@ Based on academic literature:
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
 ### Hyperparameters (in `pricing_agents.py`)
 
@@ -214,16 +214,16 @@ episodes = 500           # Training episodes
 
 ---
 
-## ⚖️ Ethical & Compliance Considerations
+## Ethical & Compliance Considerations
 
-✅ **Transparent Pricing**: Every decision includes explicit agent reasoning  
-✅ **Fairness Constraints**: CRI prevents discriminatory price targeting  
-✅ **Cost Accountability**: Financial agent prevents predatory margins  
-✅ **Retention Focus**: Balances short-term profit with long-term CLV  
+- **Transparent Pricing**: Every decision includes explicit agent reasoning  
+- **Fairness Constraints**: CRI prevents discriminatory price targeting  
+- **Cost Accountability**: Financial agent prevents predatory margins  
+- **Retention Focus**: Balances short-term profit with long-term CLV  
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 To extend this system:
 
@@ -234,7 +234,7 @@ To extend this system:
 
 ---
 
-## 📚 References
+## References
 
 - Mnih et al. (2015): "Human-level control through deep reinforcement learning"
 - Sutton & Barto (2018): "Reinforcement Learning: An Introduction"
@@ -243,7 +243,7 @@ To extend this system:
 
 ---
 
-## 📧 Support
+## Support
 
 For issues, suggestions, or domain expertise:
 - Review `page_math_help()` for formula explanations
@@ -254,4 +254,4 @@ For issues, suggestions, or domain expertise:
 
 **Built for Indian MSMEs. Designed for transparency. Optimized for profit.**
 
-🏭 **Industrial-Grade. Production-Ready. Ethically Aligned.**
+**Industrial-Grade. Production-Ready. Ethically Aligned.**
