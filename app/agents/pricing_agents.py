@@ -77,28 +77,34 @@ class MarketAndSeasonalityAgent:
         self.name = "Market & Seasonality Agent (The Opportunist)"
     
     def evaluate(self, base_price: float, base_demand: float, 
-                price_elasticity: float, seasonal_multiplier: float = 1.0,
+                price_elasticity: float, cost_per_unit: float,
+                seasonal_multiplier: float = 1.0,
                 competitor_price: float = None, inventory_pressure: float = 1.0) -> AgentPosition:
         """
         Evaluates price via demand elasticity and seasonal peaks.
         Pushes for higher margins during peak, aggressive discounts during gluts.
         
         Args:
+            cost_per_unit: Cost per unit (INR) — needed so this agent optimizes
+                PROFIT, not raw revenue. (Previously missing: for elastic demand
+                i.e. |price_elasticity| > 1, price*demand has no interior maximum
+                and is monotonically decreasing, so a revenue-only search always
+                collapses to the grid's lower bound regardless of cost.)
             seasonal_multiplier: Demand boost during festivals/peaks (1.0 = baseline)
             competitor_price: Competitor's current price (if known)
             inventory_pressure: Pressure to clear stock (1.0 = normal, <1.0 = urgency)
         """
         demand_calc = DemandCalculator(base_demand, price_elasticity, seasonal_multiplier)
         
-        # Compute revenue-optimizing price via grid search
+        # Compute profit-optimizing price via grid search
         best_price = base_price
-        best_revenue = 0.0
+        best_profit = float("-inf")
         
         for test_price in np.arange(base_price * 0.7, base_price * 1.5, base_price * 0.02):
             test_demand = demand_calc.compute_demand(test_price, base_price)
-            test_revenue = test_price * test_demand
-            if test_revenue > best_revenue:
-                best_revenue = test_revenue
+            test_profit = (test_price - cost_per_unit) * test_demand
+            if test_profit > best_profit:
+                best_profit = test_profit
                 best_price = test_price
         
         # Adjust for inventory pressure
@@ -115,19 +121,22 @@ class MarketAndSeasonalityAgent:
         
         test_demand = demand_calc.compute_demand(best_price, base_price)
         revenue_at_recommended = best_price * test_demand
+        profit_at_recommended = (best_price - cost_per_unit) * test_demand
         
         reasoning = (
             f"Base price: INR {base_price:.2f} | Elasticity: {price_elasticity:.2f} | "
             f"Seasonal multiplier: {seasonal_multiplier:.2f}x | "
             f"Inventory pressure: {inventory_pressure:.2f} | "
-            f"Revenue-optimized price: INR {best_price:.2f} | "
+            f"Profit-optimized price: INR {best_price:.2f} | "
             f"Expected revenue: INR {revenue_at_recommended:.2f} | "
+            f"Expected profit: INR {profit_at_recommended:.2f} | "
             f"Expected demand: {test_demand:.1f} units"
         )
         
         metrics = {
             "optimized_price": best_price,
             "expected_revenue": revenue_at_recommended,
+            "expected_profit": profit_at_recommended,
             "expected_demand": test_demand,
             "seasonal_multiplier": seasonal_multiplier,
             "elasticity_coefficient": price_elasticity
@@ -266,7 +275,7 @@ class MultiAgentPricingEngine:
         )
         
         market_pos = self.market_agent.evaluate(
-            base_price, base_demand, price_elasticity, 
+            base_price, base_demand, price_elasticity, cost_per_unit,
             seasonal_multiplier, competitor_price, inventory_pressure
         )
         
